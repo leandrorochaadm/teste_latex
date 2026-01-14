@@ -1,0 +1,153 @@
+% ============================================================================
+% CONFIGURAÇÕES ABNTEX2 - Arquivo de Configuração
+% ============================================================================
+% Este arquivo contém todas as configurações, pacotes e comandos
+% para documentos no padrão ABNT usando abnTeX2
+% ============================================================================
+
+% ----------------------------------------------------------------------------
+% PACOTES ESSENCIAIS
+% ----------------------------------------------------------------------------
+
+% Codificação e idioma
+\usepackage[utf8]{inputenc}         % Codificação UTF-8
+\usepackage[T1]{fontenc}            % Codificação de fontes
+\usepackage{lmodern}                % Fonte Latin Modern
+\usepackage{lastpage}               % Referência à última página
+
+% Pacotes de citação ABNT
+\usepackage[brazilian,hyperpageref]{backref}  % Páginas com citações na bibliografia
+\usepackage[alf]{abntex2cite}       % Citações padrão ABNT alfabético
+
+% Pacotes adicionais
+\usepackage{indentfirst}            % Indenta primeiro parágrafo
+\usepackage{graphicx}               % Inclusão de figuras
+\usepackage{booktabs}               % Tabelas profissionais
+\usepackage{microtype}              % Melhorias tipográficas
+\usepackage{xcolor}                 % Cores (necessário para \definecolor)
+\usepackage{lipsum}                 % Texto de exemplo (remover em produção)
+
+% ----------------------------------------------------------------------------
+% CONFIGURAÇÕES DE GRÁFICOS E TABELAS (arquivo separado)
+% ----------------------------------------------------------------------------
+\input{config-graficos}
+
+% ----------------------------------------------------------------------------
+% CONFIGURAÇÕES DO BACKREF (referências nas citações)
+% ----------------------------------------------------------------------------
+
+% Configurações do pacote backref
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+\renewcommand{\backref}{}
+\renewcommand*{\backrefalt}[4]{
+    \ifcase #1
+        Nenhuma citação no texto.
+    \or
+        Citado na página #2.
+    \else
+        Citado #1 vezes nas páginas #2.
+    \fi
+}
+
+% ----------------------------------------------------------------------------
+% CONFIGURAÇÕES DO PDF E HYPERLINKS
+% ----------------------------------------------------------------------------
+
+% Cores dos links
+\definecolor{blue}{RGB}{41,5,195}
+
+% Configuração de metadados PDF (será preenchido no documento principal)
+\makeatletter
+\hypersetup{
+    pdftitle={\@title},
+    pdfauthor={\@author},
+    pdfsubject={Artigo científico sobre LaTeX e produção acadêmica},
+    pdfcreator={LaTeX com abnTeX2},
+    pdfkeywords={LaTeX}{Microsoft Word}{Produção Acadêmica}{Direitos Humanos}{ABNT},
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    filecolor=magenta,
+    urlcolor=blue,
+    bookmarksdepth=4
+}
+\makeatother
+
+% ----------------------------------------------------------------------------
+% CONFIGURAÇÕES DE APARÊNCIA
+% ----------------------------------------------------------------------------
+
+% Espaçamento entre linhas
+\setlength{\parindent}{1.3cm}       % Tamanho do parágrafo
+\setlength{\parskip}{0.2cm}         % Espaçamento entre parágrafos
+
+% Compila o índice
+\makeindex
+
+% ----------------------------------------------------------------------------
+% INFORMAÇÕES DO DOCUMENTO (personalizar conforme necessário)
+% ----------------------------------------------------------------------------
+
+% Dados do artigo
+\titulo{LaTeX versus Microsoft Word: Uma Análise Comparativa para Produção Acadêmica em Direitos Humanos}
+\tituloestrangeiro{LaTeX versus Microsoft Word: A Comparative Analysis for Academic Production in Human Rights}
+
+\autor{Nome do Autor\thanks{Doutorando em Direitos Humanos pela Universidade Exemplo. E-mail: autor@exemplo.edu.br}}
+
+\local{Brasil}
+\data{2026}
+
+% Informações do cabeçalho
+\instituicao{%
+    Universidade Exemplo
+    \par
+    Programa de Pós-Graduação em Direitos Humanos
+}
+
+\tipotrabalho{Artigo Científico}
+
+% Orientador (se aplicável)
+% \orientador{Prof. Dr. Nome do Orientador}
+
+% ----------------------------------------------------------------------------
+% CONFIGURAÇÕES DE CABEÇALHO E RODAPÉ (para artigos)
+% ----------------------------------------------------------------------------
+
+% Cabeçalho personalizado
+\makepagestyle{meuestilo}
+\makeevenhead{meuestilo}{\ABNTEXfontereduzida\thepage}{}{\ABNTEXfontereduzida\textit\leftmark}
+\makeoddhead{meuestilo}{\ABNTEXfontereduzida\textit\rightmark}{}{\ABNTEXfontereduzida\thepage}
+\makeheadrule{meuestilo}{\textwidth}{\normalrulethickness}
+
+% ----------------------------------------------------------------------------
+% COMANDOS PERSONALIZADOS
+% ----------------------------------------------------------------------------
+
+% Comando para citação longa (mais de 3 linhas)
+\newenvironment{citacaolonga}
+    {\begin{quote}\small\SingleSpacing}
+    {\end{quote}}
+
+% Comando para destaque de termos
+\newcommand{\termo}[1]{\textit{#1}}
+
+% Comando para siglas
+\newcommand{\sigla}[2]{#1 (#2)}
+
+% ----------------------------------------------------------------------------
+% AMBIENTE QUADRO (não disponível por padrão em artigos abnTeX2)
+% ----------------------------------------------------------------------------
+\newcommand{\quadroname}{Quadro}
+\newcommand{\listofquadrosname}{Lista de quadros}
+
+\newfloat{quadro}{loq}{\quadroname}
+\newlistof{listofquadros}{loq}{\listofquadrosname}
+\newlistentry{quadro}{loq}{0}
+
+\counterwithout{quadro}{chapter}
+\renewcommand{\cftquadroname}{\quadroname\space}
+\renewcommand*{\cftquadroaftersnum}{\hfill--\hfill}
+
+% ----------------------------------------------------------------------------
+% FIM DAS CONFIGURAÇÕES
+% ----------------------------------------------------------------------------

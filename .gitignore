@@ -1,0 +1,39 @@
+# LaTeX auxiliary files
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.bbl
+*.brf
+*.idx
+*.ilg
+*.ind
+*.blg
+*.log
+*.synctex.gz
+*.synctex(busy)
+
+# Additional LaTeX temporary files
+*.toc
+*.lof
+*.lot
+*.loq
+*.nav
+*.snm
+*.vrb
+*.dvi
+*.ps
+*.bcf
+*.run.xml
+*.thm
+*.xdv
+*.fdb*
+
+# Backup files
+*.bak
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+.claude\settings.local.json

@@ -1,0 +1,268 @@
+% ============================================================================
+% CONFIGURAÇÕES DE GRÁFICOS E TABELAS - Arquivo Separado
+% ============================================================================
+% Este arquivo contém todas as configurações para gráficos e importação
+% de dados externos (CSV, tabelas automáticas, etc.)
+% ============================================================================
+
+% ----------------------------------------------------------------------------
+% PACOTES PARA DADOS EXTERNOS
+% ----------------------------------------------------------------------------
+\usepackage{csvsimple}              % Importar CSV para tabelas
+\usepackage{pgfplots}               % Gráficos a partir de dados
+\usepackage{pgfplotstable}          % Tabelas a partir de CSV/dados
+
+% Compatibilidade e bibliotecas do pgfplots
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{patterns}
+
+% Pacotes para gráficos de pizza com dados externos
+\usepackage{datatool}               % Manipulação de dados/CSV
+\usepackage{datapie}                % Gráficos de pizza a partir de CSV
+
+% ----------------------------------------------------------------------------
+% PALETA DE CORES PARA GRÁFICOS
+% ----------------------------------------------------------------------------
+% Paleta inspirada no Tableau/matplotlib para visualização de dados
+
+\definecolor{cor1}{RGB}{31,119,180}   % Azul
+\definecolor{cor2}{RGB}{255,127,14}   % Laranja
+\definecolor{cor3}{RGB}{44,160,44}    % Verde
+\definecolor{cor4}{RGB}{214,39,40}    % Vermelho
+\definecolor{cor5}{RGB}{148,103,189}  % Roxo
+\definecolor{cor6}{RGB}{140,86,75}    % Marrom
+\definecolor{cor7}{RGB}{227,119,194}  % Rosa
+\definecolor{cor8}{RGB}{127,127,127}  % Cinza
+\definecolor{cor9}{RGB}{188,189,34}   % Amarelo-verde
+\definecolor{cor10}{RGB}{23,190,207}  % Ciano
+
+% ----------------------------------------------------------------------------
+% ESTILOS PREDEFINIDOS PARA GRÁFICOS
+% ----------------------------------------------------------------------------
+
+% Estilo padrão para todos os gráficos
+\pgfplotsset{
+    estilo base/.style={
+        width=12cm,
+        height=7cm,
+        xlabel style={font=\small},
+        ylabel style={font=\small},
+        tick label style={font=\footnotesize},
+        legend style={font=\footnotesize},
+        title style={font=\bfseries},
+    }
+}
+
+% Estilo para gráfico de barras
+\pgfplotsset{
+    estilo barras/.style={
+        estilo base,
+        ybar,
+        bar width=15pt,
+        nodes near coords,
+        nodes near coords align={vertical},
+        nodes near coords style={font=\footnotesize},
+        ymin=0,
+        enlarge x limits=0.15,
+    }
+}
+
+% Estilo para gráfico de linhas
+\pgfplotsset{
+    estilo linhas/.style={
+        estilo base,
+        grid=major,
+        grid style={dashed, gray!30},
+        legend pos=north west,
+        mark size=3pt,
+        line width=1.2pt,
+    }
+}
+
+% Estilo para gráfico de área
+\pgfplotsset{
+    estilo area/.style={
+        estilo base,
+        area style,
+        stack plots=y,
+        enlarge x limits=false,
+    }
+}
+
+% Estilo para gráfico horizontal
+\pgfplotsset{
+    estilo barras horizontais/.style={
+        estilo base,
+        xbar,
+        bar width=12pt,
+        nodes near coords,
+        nodes near coords align={horizontal},
+        xmin=0,
+        enlarge y limits=0.1,
+    }
+}
+
+% ----------------------------------------------------------------------------
+% ESTILOS PARA TABELAS
+% ----------------------------------------------------------------------------
+
+% Configuração padrão do pgfplotstable para tabelas de CSV
+\pgfplotstableset{
+    every head row/.style={
+        before row=\toprule,
+        after row=\midrule
+    },
+    every last row/.style={
+        after row=\bottomrule
+    },
+    col sep=comma,
+    string type,
+    every column/.style={
+        column type=c
+    }
+}
+
+% ----------------------------------------------------------------------------
+% COMANDOS PERSONALIZADOS PARA GRÁFICOS
+% ----------------------------------------------------------------------------
+
+% Comando para criar gráfico de barras simples a partir de CSV
+% Uso: \graficoBarrasCSV{arquivo.csv}{colunaX}{colunaY}{labelY}{titulo}{label}{fonte}
+\newcommand{\graficoBarrasCSV}[7]{%
+    \begin{figure}[htb]
+    \centering
+    \caption{#5}
+    \label{#6}
+    \begin{tikzpicture}
+    \begin{axis}[
+        estilo barras,
+        xlabel={#2},
+        ylabel={#4},
+    ]
+    \addplot[fill=cor1] table [col sep=comma, x=#2, y=#3]{#1};
+    \end{axis}
+    \end{tikzpicture}
+    \legend{Fonte: #7.}
+    \end{figure}
+}
+
+% Comando para criar gráfico de linhas simples a partir de CSV
+% Uso: \graficoLinhasCSV{arquivo.csv}{colunaX}{colunaY}{labelY}{titulo}{label}{fonte}
+\newcommand{\graficoLinhasCSV}[7]{%
+    \begin{figure}[htb]
+    \centering
+    \caption{#5}
+    \label{#6}
+    \begin{tikzpicture}
+    \begin{axis}[
+        estilo linhas,
+        xlabel={#2},
+        ylabel={#4},
+    ]
+    \addplot[color=cor1, mark=*] table [col sep=comma, x=#2, y=#3]{#1};
+    \end{axis}
+    \end{tikzpicture}
+    \legend{Fonte: #7.}
+    \end{figure}
+}
+
+% Comando para gráfico de linhas com 3 séries - dados de violações CIDH
+% Uso: \graficoViolacoesCIDH{titulo}{label}{fonte}
+\newcommand{\graficoViolacoesCIDH}[3]{%
+    \begin{figure}[htb]
+    \centering
+    \caption{#1}
+    \label{#2}
+    \begin{tikzpicture}
+    \begin{axis}[
+        estilo linhas,
+        xlabel={Ano},
+        ylabel={Quantidade},
+    ]
+    \addplot[color=cor1,mark=*] table [col sep=comma, x=Ano, y=Peticoes]{dados-violacoes.csv};
+    \addlegendentry{Total Petições}
+    \addplot[color=cor3,mark=square*] table [col sep=comma, x=Ano, y=Admitidas]{dados-violacoes.csv};
+    \addlegendentry{Admitidas}
+    \addplot[color=cor4,mark=triangle*] table [col sep=comma, x=Ano, y=Arquivadas]{dados-violacoes.csv};
+    \addlegendentry{Arquivadas}
+    \end{axis}
+    \end{tikzpicture}
+    \legend{Fonte: #3.}
+    \end{figure}
+}
+
+% Comando genérico para gráfico de 2 linhas a partir de CSV
+% Uso: \graficoDuasLinhasCSV{arquivo}{colX}{colY1}{colY2}{leg1}{leg2}{labelY}{titulo}{label}
+\newcommand{\graficoDuasLinhasCSV}[9]{%
+    \begin{figure}[htb]
+    \centering
+    \caption{#8}
+    \label{#9}
+    \begin{tikzpicture}
+    \begin{axis}[
+        estilo linhas,
+        xlabel={#2},
+        ylabel={#7},
+    ]
+    \addplot[color=cor1,mark=*] table [col sep=comma, x=#2, y=#3]{#1};
+    \addlegendentry{#5}
+    \addplot[color=cor3,mark=square*] table [col sep=comma, x=#2, y=#4]{#1};
+    \addlegendentry{#6}
+    \end{axis}
+    \end{tikzpicture}
+    \end{figure}
+}
+
+% Comando para gráfico de pizza a partir de CSV
+% Uso: \graficoPizzaCSV{arquivo.csv}{colValor}{colLabel}{nomeDB}{titulo}{label}{fonte}
+\newcommand{\graficoPizzaCSV}[7]{%
+    \DTLloaddb{#4}{#1}
+    \begin{figure}[htb]
+    \centering
+    \caption{#5}
+    \label{#6}
+    \DTLpiechart{variable=\valor,outerlabel=\tipo}{#4}{%
+        \valor=#2,\tipo=#3}
+    \legend{Fonte: #7.}
+    \end{figure}
+}
+
+% ----------------------------------------------------------------------------
+% COMANDOS PARA TABELAS AUTOMÁTICAS
+% ----------------------------------------------------------------------------
+
+% Comando simplificado para tabela de CSV com 3 colunas
+% Uso: \tabelaCSV{arquivo.csv}{Col1}{Col2}{Col3}{titulo}{label}
+\newcommand{\tabelaTresColunasCSV}[6]{%
+    \begin{table}[htb]
+    \centering
+    \caption{#5}
+    \label{#6}
+    \ABNTEXfontereduzida
+    \pgfplotstabletypeset[
+        columns={#2,#3,#4},
+        columns/#2/.style={column name=\textbf{#2}},
+        columns/#3/.style={column name=\textbf{#3}},
+        columns/#4/.style={column name=\textbf{#4}},
+    ]{#1}
+    \end{table}
+}
+
+% ----------------------------------------------------------------------------
+% CONFIGURAÇÕES DO DATAPIE (gráficos de pizza)
+% ----------------------------------------------------------------------------
+
+% Define cores padrão para segmentos de pizza
+\DTLsetpiesegmentcolor{1}{cor1}
+\DTLsetpiesegmentcolor{2}{cor2}
+\DTLsetpiesegmentcolor{3}{cor3}
+\DTLsetpiesegmentcolor{4}{cor4}
+\DTLsetpiesegmentcolor{5}{cor5}
+\DTLsetpiesegmentcolor{6}{cor6}
+\DTLsetpiesegmentcolor{7}{cor7}
+\DTLsetpiesegmentcolor{8}{cor8}
+
+% ----------------------------------------------------------------------------
+% FIM DAS CONFIGURAÇÕES DE GRÁFICOS
+% ----------------------------------------------------------------------------

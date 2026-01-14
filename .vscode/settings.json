@@ -1,0 +1,26 @@
+{
+    "editor.defaultFormatter": "James-Yu.latex-workshop",
+    "files.exclude": {
+        "*.aux": true,
+        "*.fdb*": true,
+        "*.fls": true,
+        "*.out": true,
+        "*.bbl": true,
+        "*.brf": true,
+        "*.idx": true,
+        "*.ilg": true,
+        "*.ind": true,
+        "*.blg": true,
+        "*.log": true,
+        "*.synctex*": true
+    },
+
+    // SyncTeX - Navegação PDF <-> Código
+    "latex-workshop.synctex.afterBuild.enabled": true,
+
+    // Visualizador de PDF interno (recomendado para SyncTeX)
+    "latex-workshop.view.pdf.viewer": "tab",
+
+    // Ação ao clicar no PDF (Ctrl+Click vai para o código)
+    "latex-workshop.view.pdf.internal.synctex.keybinding": "ctrl-click"
+}

@@ -1,0 +1,512 @@
+% ============================================================================
+% ARTIGO CIENTÍFICO - ABNTEX2
+% LaTeX versus Microsoft Word para Produção Acadêmica em Direitos Humanos
+% ============================================================================
+
+\documentclass[
+    article,            % Tipo de documento: artigo científico
+    12pt,               % Tamanho da fonte
+    oneside,            % Impressão em apenas um lado
+    a4paper,            % Tamanho do papel
+    english,            % Idioma secundário
+    brazil,             % Idioma principal
+    sumario=tradicional % Sumário tradicional
+]{abntex2}
+
+% Carrega as configurações do arquivo separado
+\input{config-abntex2}
+
+% ============================================================================
+% INÍCIO DO DOCUMENTO
+% ============================================================================
+
+\begin{document}
+
+% Seleciona o idioma principal
+\selectlanguage{brazil}
+
+% Retira espaço extra obsoleto entre as frases
+\frenchspacing
+
+% ----------------------------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ----------------------------------------------------------------------------
+
+% Título e autor
+\maketitle
+
+% Resumo em português
+\begin{resumoumacoluna}
+Este artigo apresenta uma análise comparativa entre o sistema de preparação de documentos \LaTeX{} e o processador de texto Microsoft Word, com foco específico na produção de artigos científicos e teses de doutorado na área de Direitos Humanos. São examinadas as vantagens e desvantagens de cada ferramenta, considerando aspectos como formatação, gestão de referências bibliográficas, estabilidade documental e curva de aprendizado. Conclui-se que o \LaTeX{} oferece vantagens significativas para trabalhos acadêmicos extensos, embora demande maior investimento inicial de aprendizado.
+
+\vspace{\onelineskip}
+
+\noindent
+\textbf{Palavras-chave}: \LaTeX. Microsoft Word. Produção Acadêmica. Direitos Humanos. Teses de Doutorado. ABNT.
+\end{resumoumacoluna}
+
+% Resumo em inglês
+\renewcommand{\resumoname}{Abstract}
+\begin{resumoumacoluna}
+\begin{otherlanguage*}{english}
+This article presents a comparative analysis between the \LaTeX{} document preparation system and the Microsoft Word processor, focusing on the production of scientific articles and doctoral theses in the field of Human Rights. The advantages and disadvantages of each tool are examined, considering aspects such as formatting, bibliographic reference management, document stability, and learning curve. It is concluded that \LaTeX{} offers significant advantages for extensive academic work, although it demands greater initial learning investment.
+
+\vspace{\onelineskip}
+
+\noindent
+\textbf{Keywords}: \LaTeX. Microsoft Word. Academic Production. Human Rights. Doctoral Theses. ABNT.
+\end{otherlanguage*}
+\end{resumoumacoluna}
+
+% ----------------------------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ----------------------------------------------------------------------------
+\textual
+
+% ----------------------------------------------------------
+\section{Introdução}
+% ----------------------------------------------------------
+
+A produção acadêmica na área de Direitos Humanos exige rigor metodológico e apresentação formal adequada aos padrões científicos internacionais. A escolha da ferramenta de edição de texto pode impactar significativamente a qualidade final do trabalho e a produtividade do pesquisador.
+
+O presente artigo visa analisar comparativamente duas das principais ferramentas utilizadas na academia: o \LaTeX, sistema de preparação de documentos criado por Leslie Lamport, e o Microsoft Word, processador de texto amplamente difundido no ambiente corporativo e acadêmico.
+
+Conforme destaca \citeonline{piovesan2021}, a pesquisa em Direitos Humanos demanda consulta a vasta documentação internacional, o que torna a gestão bibliográfica um aspecto crucial na produção acadêmica.
+
+% ----------------------------------------------------------
+\section{O que é \LaTeX?}
+% ----------------------------------------------------------
+
+O \LaTeX{} é um sistema de preparação de documentos de alta qualidade tipográfica, baseado no programa \TeX{} desenvolvido por \citeonline{knuth1984} na década de 1970. Diferentemente dos processadores de texto convencionais, o \LaTeX{} utiliza uma abordagem de \termo{markup}, onde o autor escreve comandos que definem a estrutura e formatação do documento.
+
+De acordo com \citeonline{lamport1994}, o sistema foi projetado para permitir que autores se concentrem no conteúdo, delegando as decisões tipográficas ao software.
+
+% ----------------------------------------------------------
+\section{Vantagens do \LaTeX{} para Produção Acadêmica em Direitos Humanos}
+% ----------------------------------------------------------
+
+\subsection{Qualidade Tipográfica Superior}
+
+O \LaTeX{} produz documentos com qualidade tipográfica profissional, especialmente no que tange à:
+
+\begin{itemize}
+    \item Hifenização automática e correta em português;
+    \item Espaçamento entre caracteres otimizado;
+    \item Formatação consistente de equações e símbolos;
+    \item Margens e alinhamentos precisos conforme normas ABNT.
+\end{itemize}
+
+\subsection{Estabilidade em Documentos Extensos}
+
+Teses de doutorado frequentemente ultrapassam 200 páginas. O \LaTeX{} demonstra estabilidade superior ao lidar com documentos extensos, evitando problemas comuns no Word como:
+
+\begin{enumerate}
+    \item Corrupção de arquivos;
+    \item Desconfiguração de formatação;
+    \item Lentidão no processamento;
+    \item Numeração inconsistente de páginas, figuras e tabelas.
+\end{enumerate}
+
+\subsection{Gestão de Referências Bibliográficas}
+
+Na área de Direitos Humanos, é comum trabalhar com centenas de referências bibliográficas, incluindo tratados internacionais, jurisprudência e doutrina. O \LaTeX, integrado ao Bib\TeX, oferece:
+
+\begin{itemize}
+    \item Formatação automática conforme normas ABNT;
+    \item Citações consistentes ao longo do documento;
+    \item Facilidade de alteração do estilo bibliográfico;
+    \item Geração automática de listas de referências.
+\end{itemize}
+
+\subsection{Separação entre Conteúdo e Formatação}
+
+O \LaTeX{} permite que o pesquisador concentre-se no conteúdo, delegando as decisões de formatação a estilos predefinidos. Conforme observa \citeonline{oetiker2021}:
+
+\begin{citacao}
+A filosofia do \LaTeX{} é permitir que o autor se preocupe com o conteúdo de seu texto, deixando a formatação para o sistema. Isso resulta em documentos visualmente consistentes e profissionais.
+\end{citacao}
+
+\subsection{Controle de Versões}
+
+Por ser baseado em texto puro, documentos \LaTeX{} podem ser facilmente versionados utilizando sistemas como Git, permitindo:
+
+\begin{itemize}
+    \item Histórico completo de alterações;
+    \item Colaboração simultânea entre pesquisadores;
+    \item Recuperação de versões anteriores;
+    \item Comparação detalhada entre versões.
+\end{itemize}
+
+% ----------------------------------------------------------
+\section{Vantagens do Microsoft Word}
+% ----------------------------------------------------------
+
+\subsection{Facilidade de Uso}
+
+O Word oferece interface intuitiva do tipo \sigla{WYSIWYG}{What You See Is What You Get}, permitindo visualização imediata do resultado final. Para pesquisadores sem familiaridade com linguagens de marcação, essa característica reduz significativamente a curva de aprendizado.
+
+\subsection{Ampla Adoção Institucional}
+
+A maioria das instituições acadêmicas e órgãos públicos utiliza o formato \texttt{.docx}, facilitando o compartilhamento de documentos. Muitos periódicos ainda solicitam submissões neste formato.
+
+\subsection{Recursos de Revisão Colaborativa}
+
+O controle de alterações e comentários do Word facilita a revisão colaborativa entre orientador e orientando, sendo especialmente útil nas fases finais de elaboração de teses e dissertações.
+
+% ----------------------------------------------------------
+\section{Desvantagens do \LaTeX}
+% ----------------------------------------------------------
+
+\subsection{Curva de Aprendizado}
+
+O \LaTeX{} requer aprendizado inicial significativo, incluindo:
+
+\begin{itemize}
+    \item Sintaxe de comandos e ambientes;
+    \item Instalação e configuração de pacotes;
+    \item Processo de compilação de documentos;
+    \item Resolução de erros de compilação.
+\end{itemize}
+
+\subsection{Dificuldade com Tabelas Complexas}
+
+A criação de tabelas elaboradas pode ser trabalhosa, embora existam ferramentas online que auxiliam nessa tarefa. A \autoref{tab:comparativo} foi elaborada utilizando o pacote \texttt{booktabs}.
+
+\begin{table}[htb]
+\ABNTEXfontereduzida
+\caption{Comparativo entre \LaTeX{} e Microsoft Word}
+\label{tab:comparativo}
+\centering
+\begin{tabular}{@{}p{5cm}cc@{}}
+\toprule
+\textbf{Critério} & \textbf{\LaTeX} & \textbf{Word} \\
+\midrule
+Qualidade tipográfica & Excelente & Boa \\
+Curva de aprendizado & Alta & Baixa \\
+Estabilidade em documentos longos & Excelente & Regular \\
+Gestão de referências ABNT & Excelente & Boa \\
+Colaboração em tempo real & Limitada & Excelente \\
+Custo & Gratuito & Pago \\
+Conformidade automática ABNT & Sim (abnTeX2) & Manual \\
+\bottomrule
+\end{tabular}
+\legend{Fonte: Elaboração própria.}
+\end{table}
+
+% ----------------------------------------------------------
+\section{Desvantagens do Microsoft Word}
+% ----------------------------------------------------------
+
+\subsection{Instabilidade em Documentos Extensos}
+
+Documentos com mais de 100 páginas frequentemente apresentam problemas como travamentos durante a edição, corrupção de arquivos e perda de formatação.
+
+\subsection{Inconsistência na Formatação ABNT}
+
+A formatação manual conforme normas ABNT pode resultar em inconsistências ao longo do documento, comprometendo a apresentação profissional e a conformidade normativa.
+
+\subsection{Custo de Licenciamento}
+
+O Microsoft Word requer licença paga, enquanto o \LaTeX{} e o abnTeX2 são softwares livres e gratuitos.
+
+% ----------------------------------------------------------
+\section{O abnTeX2 e a Conformidade com Normas ABNT}
+% ----------------------------------------------------------
+
+O \sigla{abnTeX2}{ABsurd Norms for TeX 2} é uma suíte de classes e pacotes para \LaTeX{} que atende às normas da \sigla{ABNT}{Associação Brasileira de Normas Técnicas} para documentos técnicos e científicos brasileiros.
+
+O projeto oferece modelos canônicos para:
+
+\begin{itemize}
+    \item Artigos científicos;
+    \item Trabalhos acadêmicos (teses, dissertações, TCCs);
+    \item Projetos de pesquisa;
+    \item Relatórios técnicos;
+    \item Livros e folhetos.
+\end{itemize}
+
+Para pesquisadores da área de Direitos Humanos, o abnTeX2 oferece a vantagem de garantir automaticamente a conformidade com as normas de citação e referência bibliográfica exigidas pela maioria das instituições brasileiras.
+
+% ----------------------------------------------------------
+\section{Considerações Específicas para Direitos Humanos}
+% ----------------------------------------------------------
+
+A produção acadêmica em Direitos Humanos possui características específicas que favorecem o uso do \LaTeX:
+
+\begin{enumerate}
+    \item \textbf{Citações extensas}: Tratados internacionais e decisões judiciais frequentemente requerem citações longas, automaticamente formatadas pelo ambiente \texttt{citacao};
+
+    \item \textbf{Notas de rodapé}: O \LaTeX{} gerencia automaticamente a numeração e posicionamento, essencial para referências a jurisprudência;
+
+    \item \textbf{Índices remissivos}: Essenciais em teses, são facilmente gerados com o comando \texttt{makeindex};
+
+    \item \textbf{Múltiplos idiomas}: Suporte nativo a diversos idiomas, útil para citações de tratados em língua estrangeira.
+\end{enumerate}
+
+% ----------------------------------------------------------
+\section{Demonstração de Recursos Adicionais do \LaTeX}
+% ----------------------------------------------------------
+
+Esta seção demonstra recursos adicionais do \LaTeX{} úteis para produção acadêmica em Direitos Humanos.
+
+\subsection{Notas de Rodapé}
+
+As notas de rodapé são essenciais em trabalhos jurídicos para referências a legislação e jurisprudência\footnote{As notas de rodapé são numeradas automaticamente e posicionadas no final da página, conforme normas ABNT.}. O \LaTeX{} gerencia automaticamente a numeração mesmo quando há muitas notas\footnote{Em teses de Direitos Humanos, é comum ter dezenas de notas por capítulo, referenciando tratados internacionais, decisões de cortes e doutrina especializada.}.
+
+\subsection{Citações Diretas Longas}
+
+Conforme a ABNT NBR 10520, citações diretas com mais de três linhas devem ser destacadas com recuo de 4cm. O abnTeX2 formata isso automaticamente:
+
+\begin{citacao}
+Todos os seres humanos nascem livres e iguais em dignidade e direitos. São dotados de razão e consciência e devem agir em relação uns aos outros com espírito de fraternidade. Todo ser humano tem capacidade para gozar os direitos e as liberdades estabelecidos nesta Declaração, sem distinção de qualquer espécie, seja de raça, cor, sexo, idioma, religião, opinião política ou de outra natureza, origem nacional ou social, riqueza, nascimento, ou qualquer outra condição. \cite[Art. 1º e 2º]{dudh1948}
+\end{citacao}
+
+\subsection{Expressões Matemáticas e Fórmulas}
+
+Embora menos comum em Direitos Humanos, o \LaTeX{} é excelente para fórmulas. Por exemplo, o Índice de Desenvolvimento Humano (IDH) pode ser expresso como:
+
+\begin{equation}
+\label{eq:idh}
+IDH = \sqrt[3]{I_{saude} \times I_{educacao} \times I_{renda}}
+\end{equation}
+
+Onde cada índice dimensional $I$ é calculado pela fórmula:
+
+\begin{equation}
+I = \frac{valor_{real} - valor_{minimo}}{valor_{maximo} - valor_{minimo}}
+\end{equation}
+
+A \autoref{eq:idh} demonstra como o \LaTeX{} formata equações com qualidade profissional.
+
+\subsection{Listas de Descrição}
+
+Úteis para definições e glossários jurídicos:
+
+\begin{description}
+    \item[Jus cogens] Normas imperativas de Direito Internacional geral, aceitas e reconhecidas pela comunidade internacional como normas das quais nenhuma derrogação é permitida.
+    \item[Erga omnes] Obrigações que vinculam todos os Estados perante a comunidade internacional como um todo.
+    \item[Non-refoulement] Princípio que proíbe a devolução de refugiados a territórios onde suas vidas ou liberdades estejam ameaçadas.
+\end{description}
+
+\subsection{Quadros e Molduras}
+
+O abnTeX2 distingue entre tabelas (dados quantitativos) e quadros (informações textuais):
+
+\begin{quadro}[htb]
+\caption{Principais tratados internacionais de Direitos Humanos ratificados pelo Brasil}
+\label{quad:tratados}
+\centering
+\ABNTEXfontereduzida
+\begin{tabular}{|p{6cm}|c|c|}
+\hline
+\textbf{Tratado} & \textbf{Ano} & \textbf{Ratificação BR} \\
+\hline
+Declaração Universal dos Direitos Humanos & 1948 & 1948 \\
+\hline
+Pacto Internacional dos Direitos Civis e Políticos & 1966 & 1992 \\
+\hline
+Pacto Internacional dos Direitos Econômicos, Sociais e Culturais & 1966 & 1992 \\
+\hline
+Convenção Americana sobre Direitos Humanos & 1969 & 1992 \\
+\hline
+Convenção contra a Tortura & 1984 & 1989 \\
+\hline
+\end{tabular}
+\legend{Fonte: Elaboração própria com base em dados do Planalto.}
+\end{quadro}
+
+\subsection{Referências Cruzadas Automáticas}
+
+O \LaTeX{} permite referências cruzadas automáticas. Por exemplo:
+\begin{itemize}
+    \item A \autoref{tab:comparativo} apresenta o comparativo entre ferramentas;
+    \item O \autoref{quad:tratados} lista os principais tratados;
+    \item A \autoref{eq:idh} demonstra a fórmula do IDH;
+    \item A \autoref{sec:conclusao} apresenta as considerações finais.
+\end{itemize}
+
+Todas essas referências são atualizadas automaticamente se a numeração mudar.
+
+\subsection{Siglas e Abreviaturas}
+
+O abnTeX2 oferece comandos para siglas. Na primeira ocorrência, usa-se a forma completa:
+\begin{itemize}
+    \item \sigla{ONU}{Organização das Nações Unidas}
+    \item \sigla{OEA}{Organização dos Estados Americanos}
+    \item \sigla{CIDH}{Comissão Interamericana de Direitos Humanos}
+    \item \sigla{CorteIDH}{Corte Interamericana de Direitos Humanos}
+\end{itemize}
+
+\subsection{Alíneas conforme ABNT}
+
+Para subdivisões de itens, usa-se o ambiente de alíneas:
+
+Os direitos fundamentais classificam-se em:
+\begin{alineas}
+    \item direitos individuais e coletivos (art. 5º);
+    \item direitos sociais (arts. 6º a 11);
+    \item direitos de nacionalidade (arts. 12 e 13);
+    \item direitos políticos (arts. 14 a 16);
+    \item direitos relacionados a partidos políticos (art. 17).
+\end{alineas}
+
+\subsection{Subalíneas}
+
+Para maior detalhamento:
+
+Os remédios constitucionais incluem:
+\begin{alineas}
+    \item \textit{habeas corpus}, que protege:
+    \begin{subalineas}
+        \item a liberdade de locomoção;
+        \item contra prisão ilegal;
+        \item contra ameaça de prisão;
+    \end{subalineas}
+    \item \textit{habeas data}, para:
+    \begin{subalineas}
+        \item acesso a informações pessoais;
+        \item retificação de dados;
+    \end{subalineas}
+    \item mandado de segurança;
+    \item mandado de injunção.
+\end{alineas}
+
+\subsection{Código e Verbatim}
+
+Para exemplos de código ou textos que devem manter formatação exata:
+
+\begin{verbatim}
+\begin{citacao}
+    Texto da citação longa aqui...
+\end{citacao}
+\end{verbatim}
+
+\subsection{Epígrafe}
+
+O abnTeX2 também suporta epígrafes para início de capítulos:
+
+\begin{epigraph}{A injustiça que se faz a um é uma ameaça que se faz a todos.}
+{Barão de Montesquieu}
+\end{epigraph}
+
+% ----------------------------------------------------------
+\section{Importação de Dados Externos}
+% ----------------------------------------------------------
+
+Uma das grandes vantagens do \LaTeX{} é a possibilidade de importar dados diretamente de arquivos CSV, eliminando a necessidade de digitar tabelas manualmente.
+
+\subsection{Tabelas Automáticas a partir de CSV}
+
+Com o pacote \texttt{csvsimple}, é possível gerar tabelas diretamente de arquivos CSV. A \autoref{tab:idh-csv} foi gerada automaticamente:
+
+\begin{table}[htb]
+\centering
+\caption{Índice de Desenvolvimento Humano por país (2020-2022)}
+\label{tab:idh-csv}
+\ABNTEXfontereduzida
+\csvreader[
+    tabular=lccc,
+    table head=\toprule \textbf{País} & \textbf{2020} & \textbf{2021} & \textbf{2022} \\\midrule,
+    table foot=\bottomrule,
+    head to column names
+]{dados-idh.csv}{}
+{\Pais & \IDHa & \IDHb & \IDHc}
+\legend{Fonte: PNUD - Relatório de Desenvolvimento Humano.}
+\end{table}
+
+O código para gerar essa tabela é simples:
+
+\begin{verbatim}
+\csvreader[tabular=lccc, ...]{arquivo.csv}{}
+{\Coluna1 & \Coluna2 & \Coluna3}
+\end{verbatim}
+
+\subsection{Gráficos a partir de Dados CSV}
+
+O pacote \texttt{pgfplots} permite criar gráficos diretamente de arquivos de dados. Usando os comandos definidos em \texttt{config-graficos.tex}, a criação fica simplificada.
+
+A \autoref{fig:grafico-violacoes} foi criada com apenas uma linha de comando:
+
+% Gráfico de barras usando o comando simplificado
+\graficoBarrasCSV{dados-violacoes.csv}{Ano}{Peticoes}{Número de Petições}{Petições à CIDH por ano (2018-2023)}{fig:grafico-violacoes}{Elaboração própria com dados fictícios}
+
+O código usado foi simplesmente:
+\begin{verbatim}
+\graficoBarrasCSV{dados-violacoes.csv}{Ano}{Peticoes}
+  {Número de Petições}{Título}{fig:label}{Fonte}
+\end{verbatim}
+
+\subsection{Gráfico de Linhas com Múltiplas Séries}
+
+Para gráficos com múltiplas séries, usa-se o comando \texttt{\textbackslash graficoViolacoesCIDH}. A \autoref{fig:grafico-linhas} foi criada com apenas uma linha:
+
+% Gráfico de linhas usando o comando simplificado
+\graficoViolacoesCIDH{Evolução comparativa de petições à CIDH}{fig:grafico-linhas}{Elaboração própria com dados fictícios}
+
+O código usado foi:
+\begin{verbatim}
+\graficoViolacoesCIDH{Título}{fig:label}{Fonte}
+\end{verbatim}
+
+\subsection{Gráfico de Pizza}
+
+Para representar proporções, usa-se o comando \texttt{\textbackslash graficoPizzaCSV}:
+
+% Gráfico de pizza usando o comando simplificado
+\graficoPizzaCSV{dados-violacoes-tipo.csv}{Percentual}{Tipo}{violacoes}{Distribuição de violações por tipo (exemplo)}{fig:grafico-pizza}{Elaboração própria com dados fictícios}
+
+O código usado foi:
+\begin{verbatim}
+\graficoPizzaCSV{arquivo.csv}{ColunaValor}{ColunaLabel}
+  {nomeDB}{Título}{fig:label}{Fonte}
+\end{verbatim}
+
+\subsection{Sintaxe para Leitura de CSV}
+
+A sintaxe para ler dados do CSV é simples:
+
+\begin{verbatim}
+\addplot table [
+    col sep=comma,    % Separador: vírgula
+    x=NomeColuna1,    % Coluna para eixo X
+    y=NomeColuna2     % Coluna para eixo Y
+]{arquivo.csv};
+\end{verbatim}
+
+Os nomes das colunas devem corresponder exatamente ao cabeçalho do CSV. Por exemplo, o arquivo \texttt{dados-violacoes.csv} contém:
+
+\begin{verbatim}
+Ano,Peticoes,Admitidas,Arquivadas
+2018,2354,187,892
+2019,2612,203,956
+...
+\end{verbatim}
+
+\subsection{Vantagens da Importação Automática}
+
+\begin{itemize}
+    \item \textbf{Reprodutibilidade}: Os dados ficam separados da formatação;
+    \item \textbf{Atualização fácil}: Basta atualizar o CSV e recompilar;
+    \item \textbf{Menos erros}: Elimina digitação manual de dados;
+    \item \textbf{Integração}: Dados podem vir de Excel, R, Python, SPSS;
+    \item \textbf{Versionamento}: Arquivos CSV são facilmente versionados com Git.
+\end{itemize}
+
+% ----------------------------------------------------------
+\section{Conclusão}
+\label{sec:conclusao}
+% ----------------------------------------------------------
+
+A escolha entre \LaTeX{} e Microsoft Word deve considerar o perfil do pesquisador, a extensão do trabalho e os requisitos institucionais. Para teses de doutorado em Direitos Humanos, o \LaTeX, combinado com o abnTeX2, apresenta vantagens significativas em termos de qualidade tipográfica, estabilidade e gestão de referências bibliográficas conforme normas ABNT.
+
+Recomenda-se que pesquisadores em início de carreira invistam tempo no aprendizado do \LaTeX, considerando os benefícios de longo prazo para sua produção acadêmica. O investimento inicial será compensado pela qualidade superior dos documentos produzidos e pela eficiência no gerenciamento de trabalhos extensos.
+
+% ----------------------------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ----------------------------------------------------------------------------
+\postextual
+
+% Referências bibliográficas
+\bibliography{referencias}
+
+\end{document}
