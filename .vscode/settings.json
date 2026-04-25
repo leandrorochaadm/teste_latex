@@ -22,5 +22,9 @@
     "latex-workshop.view.pdf.viewer": "tab",
 
     // Ação ao clicar no PDF (Ctrl+Click vai para o código)
-    "latex-workshop.view.pdf.internal.synctex.keybinding": "ctrl-click"
+    "latex-workshop.view.pdf.internal.synctex.keybinding": "ctrl-click",
+
+    // Ir para o PDF automaticamente ao salvar/compilar
+    "latex-workshop.synctex.afterBuild.enabled": true,
+    "latex-workshop.view.pdf.tab.editorGroup": "right"
 }
